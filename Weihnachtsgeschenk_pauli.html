@@ -1,0 +1,438 @@
+<html>
+    <head>
+        <title>Liebesbuch</title>
+
+        <style>
+            body {
+                background: linear-gradient(135deg, #c87987, #a94f65);
+                min-height: 100vh;
+                margin: 0;
+                overflow: hidden;
+            }
+
+            #buch {
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                width: 1150px;
+                height: 760px; 
+                margin: 80px auto;
+                position: relative;
+                perspective: 1500px;
+                z-index: 1;
+            }
+
+            #buch::after {
+                content: "";
+                position: absolute; 
+                left: 50%;
+                top: 0;
+                height: 585px; 
+                border-left: 2px solid black;
+            }
+
+            #deckblatt {
+                width: 50%;
+                height: 650px; 
+                border: 1px solid #8b2635; 
+                box-sizing: border-box;
+                position: absolute; 
+                top: 0;
+                left: 50%;
+                z-index: 5;
+                display: block;
+                background: linear-gradient(135deg, #e8b5bd, #c87987);
+                transform-origin: left;
+                transition: transform 1s ease;
+                backface-visibility: hidden;
+            }
+
+            #deckblatt.offen {
+                transform: rotateY(-180deg);
+            }
+
+            .herz {
+                color: #c00000;
+                font-size: 600px;
+                margin-top: -80px;
+            }
+
+            .pfeil {
+                position: absolute;
+                top: 50%;
+                transform: translateY(-50%);
+                font-size: 25px;
+                cursor: pointer;
+                background: none;
+                border: none;
+                z-index: 20;
+            }
+
+            .links {
+                left: -40px;
+            }
+
+            .rechts {
+                right: -40px;
+            }
+
+            .seite {
+                width: 50%;
+                height: 650px; 
+                border: 1px solid #8b2635; 
+                padding: 90px 40px 40px 40px;
+                box-sizing: border-box;
+                position: absolute; 
+                top: 0;
+                left: 50%;
+                display: none;
+                backface-visibility: hidden; 
+                transform-origin: left;
+                transition: transform 1s ease; 
+                background: linear-gradient(135deg, #e8b5bd, #c87987);
+                transform-style: preserve-3d;
+                box-shadow: inset 0 0 35px rgba(80, 20, 35, 0.35);
+                font-size: 17px;
+                line-height: 1.5;
+                background: linear-gradient(135deg, #e8b5bd, #c87987);
+            }
+
+            .seite.umgeblättert {
+                transform: rotateY(-180deg);
+            }
+
+            #seite1 {
+                left: 0;
+                padding-top: 55px;
+            }
+
+            #seite2 {
+                left: 50%;
+            }
+
+            #seite1 { z-index: 4; }
+            #seite2 { z-index: 3; }
+            #seite3 { z-index: 2; }
+            #seite4 { z-index: 1; }
+
+            #blatt {
+                width: 50%;
+                height: 650px;
+                position: absolute; 
+                top: 0;
+                left: 50%;
+                transform-origin: left;
+                transform-style: preserve-3d;
+                transition: transform 1s ease;
+                z-index: 6;
+                display: none;
+            }
+
+            .blattseite {
+                width: 100%;
+                height: 100%; 
+                position: absolute; 
+                top: 0;
+                left: 0;
+                box-sizing: border-box;
+                border: 1px solid #8b2635; 
+                padding: 90px 40px 40px 40px;
+                background: linear-gradient(135deg, #e8b5bd, #c87987); 
+                backface-visibility: hidden;
+                box-shadow: inset 0 0 35px rgba(80, 20, 35, 0.35);
+                font-size: 17px;
+                line-height: 1.5;
+                background: linear-gradient(135deg, #e8b5bd, #c87987);
+            } 
+
+            .rueckseite {
+                transform: rotateY(180deg);
+            }
+
+            #blatt.umgeblättert {
+                transform: rotateY(-180deg);
+            }
+
+            .seitenbild {
+                display: block;
+                max-width: 100%;
+                max-height: 500px;
+                margin: auto;
+                object-fit: containe; 
+            }
+
+            .bildtext {
+                font-family: "Segoe Script", cursive; 
+                font-size: 40px;
+                text-align: center;
+                margin-top: 12px; 
+                color: #8b2635;
+            }
+
+            .unterschrift {
+                font-family: 'Brush Script MT', 'Segoe Script', cursive;
+                font-size: 2.5rem;
+                color: #8b2635;
+                margin-top: 15px;
+            }
+
+            #deckblatt h1 {
+                font-size: 55px;
+            }
+
+            #deckblatt b {
+                font-size: 35px;
+                display: inline-block;
+                margin-bottom: -40px;
+            }
+
+            .ranke {
+                position: absolute; 
+                top: 5px;
+                left: 50%;
+                transform: translateX(-50%);
+                width: 100%;
+                height: 75px;
+                object-fit: contain;
+                pointer-events: none;
+            }
+
+            .ranke2 {
+                width: 200%;
+                height: 190px;
+                top: -10px;
+            }
+
+            .blattseite:first-child {
+                padding: 40px; 
+                font-size: 18px;
+            }
+
+            .blumen {
+                position: fixed;
+                top: 0;
+                left: 0;
+                width: 100%;
+                pointer-events: none;
+                z-index: 10;
+            }
+
+            .blume {
+                position: absolute;
+                top: -10px; 
+                width: 300px;
+                height: auto;
+                opacity: 0.88;
+                filter: drop-shadow(0 5px 12px rgba(100, 25, 45, 0.18));
+            }
+
+            .blume.links {
+                left: 0;
+            }
+
+            .blume.rechts {
+                right: 0;
+                transform: scaleX(-1);
+            }
+        </style>
+    </head>
+
+    <body>
+        <div class="blumen">
+            <img src="rose.png" class="blume links" alt="">
+            <img src="rose.png" class="blume rechts" alt="">
+        </div>
+
+        <div id="buch">
+            <div id="deckblatt">
+                <center>
+                    <h1>Unser kleines Buch</h1>
+                    <b>Für Pauline</b>
+                    <div class="herz">♥</div>
+                </center>
+            </div>
+
+            <div class="seite" id="seite1">
+                <img src="wir_beide.jpg" class="seitenbild" alt="Paar als Platzhalter">
+                <p class="bildtext">Unsere Zukunft?</p>
+
+            </div>
+
+            <div class="seite" id="seite2">
+                <img src="ranke_rahmen.png" class="ranke ranke2" alt="">
+
+                <div style="margin-top: 10px;">
+                    <center>
+                        Am 1.12. meintest du, das du um 22 Uhr wirklich im Bett liegen und Schlafen musst. 
+                        Wir hatten an diesem Abend über Depressionen geschrieben die ich hatte und als ich dich um 22:08 Uhr erinnert habe das du schlafen gehen wolltest meintest du: 
+                        "bist wichtigerr". Das hat mich so sehr berührt, weil das noch nie jemand mir gesagt hat. Meine Mutter war vielleicht die einzigste die es einmal mal gesagt hat, 
+                        aber noch nie ein Mädchen. 
+                        <br>
+                        Eigentlich wollte ich das als Weihnachtsgeschenk für dich machen, aber dadurch das du keine Geduld hast und ich auch nicht länger warten kann kriegst du es zum Nikolaus bereits☺️.
+                        <br>
+                        <br>
+                        Ich hoffe so sehr das es eine schöne Zukunft für uns beide geben wird! Und das wir nächstes Jahr viel Zeit mit einander verbringen und nicht nur schreiben😉.
+                        <br>
+                        <br>
+
+                    <center>
+                        Du bist wundervoll und ich liebe dich😘. 
+                        <br>
+
+                        <span class="unterschrift">dein Darius</span>
+                    </center>
+                    </center>
+                </div>
+            </div>
+
+            <div class="seite" id="seite3">
+                Seite 3
+            </div>
+
+            <div class="seite" id="seite4">
+                Seite 4
+            </div>
+
+            <div id="blatt">
+                <div class="blattseite">
+                    <img src="ranke_rahmen.png" class="ranke" alt="">
+
+                    <center>
+                        Hallo Pauline,
+                        <br>
+                        <b>Frohe Weihnachten!</b>
+                        <br>
+                        Ich hoffe dir gefällt mein kleines Geschenk an dich☺️.
+                        <br>
+                        <br>
+                        <b><u>Unsere kleine Geschichte bisher:</u></b>
+                    </center>
+
+                    Ich war damals schon mal in dich verknallt, wusste aber gar nicht wer du wirklich bist. 
+                    <br>
+                    Am 14. November hast du einen Snap von dir geschickt und ich habe mich sofort in dein Aussehen verliebt. 
+                    Nach nicht mal einer Woche haben wir angefangen zu schreiben und mir ist aufgefallen was für ein tolles Mädchen du bist. 
+                    Ich hatte 2-3 Tage lang starke Depressionen, weil ich dachte es wird nichts, weil mich eh keiner mag. 
+                    <br>
+                    Am Mittwoch dem 25. November habe ich dir dann diese Emojis geschickt: "🙋🏼‍♂️❤️🫵🏻". 
+                    <br>
+                    Warum diese?
+                    <br>
+                    Ich wollte es kurz und knapp halten mit bisschen Humor.
+                    <br>
+                    Nach wenigen Stunden hattest du mir mit einer Nachricht geantwortet die mich geflasht hat! 
+                    <br>
+                </div>
+
+                <div class="blattseite rueckseite">
+                    <img src="ranke_rahmen.png" class="ranke ranke2" alt="">
+
+                    <div style="margin-top: 10px;">
+                        <center>
+                            In der Nachricht stand das du "Nachdenken" musstest das mich sehr runtergezogen hat aber zugleich hast du am Ende erwähnt dass "das schreiben Abends mit mir entspannend ist" und das hat mich extrem glücklich gemacht.
+                            <br>
+                            Am Freitag, dem 27. November hast du mir Abends dann geschrieben das du auch bisschen was für mich empfindest das mehr als nur Freundschaft sei. 
+                            Darauf hin bekam ich starke Brustschmerzen und leichte Atemnot. 
+                            <br>
+                            Sowas hatte ich noch nie, weil ich noch nie so stark verliebt war und dann noch eine so schöne Antwort bekam. 
+                            <br>
+                            <br>
+                            2 Tage vor meinem Liebesgeständnis hatten wir angefangen bis in die Nacht hinein zu schreiben das wir im Schnitt ca. 22:30 Uhr gemeinsam schlafen gegangen sind immer. 
+                            <br>
+                            Deine Nachricht am 30. November zeigt mir das du etwas ernstes möchtest und das ist für mich ein Signal das wir eine Zukunft haben können. 
+                            <br>
+                            Du bist mir nur noch im Kopf, egal ob es Schule ist, beim Judo oder sogar im Schlaf🥰.
+                        </center>
+                    </div>
+                </div>
+            </div>
+
+            <button class="pfeil links" onclick="zurueck()">←</button>
+            <button class="pfeil rechts" onclick="weiter()">→</button>
+        </div>
+        <script>
+            let buchGeoeffnet = false; 
+            let aktuelleSeite = 1;
+            let anzahlSeiten = 4;
+
+            function weiter() {
+                if (buchGeoeffnet == false) {
+                    buchGeoeffnet = true;
+
+                    seitenAnzeigen(false);
+
+                    document.getElementById("blatt").style.display = "block";
+
+                    document.getElementById ("deckblatt").classList.add("offen");
+
+                    return;
+                }
+
+                if (aktuelleSeite + 2 <= anzahlSeiten) {
+                    let blatt = document.getElementById("blatt");
+
+                    blatt.classList.add("umgeblättert");
+                    aktuelleSeite = 3;
+
+                    document.getElementById("seite4").style.display = "block";
+                    document.getElementById("seite4").style.left = "50%";
+                }
+            }
+            
+            function zurueck() {
+                if (aktuelleSeite > 1) {
+                    aktuelleSeite = 1;
+
+                    document.getElementById("blatt").classList.remove("umgeblättert");
+
+                    seitenAnzeigen();
+                } else {
+                    buchGeoeffnet = false;
+
+                    document.getElementById("blatt").style.display = "none";
+
+                    let deckblatt = document.getElementById("deckblatt");
+                    deckblatt.style.display = "block";
+                    deckblatt.classList.remove("offen");
+
+                    for (let i = 1; i <= anzahlSeiten; i++) {
+                        document.getElementById("seite" + i).style.display = "none";
+                    }
+                }
+            }
+
+            function seitenAnzeigen(deckblattVerstecken = true) {
+
+                if (deckblattVerstecken) {
+                    document.getElementById("deckblatt").style.display = "none";
+                }
+
+                for (let i = 1; i <= anzahlSeiten; i++) {
+                    let seite = document.getElementById("seite" + i);
+
+                    seite.style.display = "none";
+                    seite.classList.remove("umgeblättert");
+                    seite.style.zIndex = "";
+                }
+
+                if (aktuelleSeite == 3) {
+                    document.getElementById("seite4").style.display = "block";
+                    document.getElementById("seite4").style.left = "50%"
+                }
+
+                let linkeSeite = document.getElementById("seite" + aktuelleSeite);
+                let rechteSeite = document.getElementById("seite" + (aktuelleSeite + 1));
+
+                if (linkeSeite) {
+                    linkeSeite.style.display = "block";
+                    linkeSeite.style.left = "0";
+                }
+
+                if (rechteSeite) {
+                    rechteSeite.style.display = "block";
+                    rechteSeite.style.left = "50%";
+                }
+            }
+        </script>
+    </body>
+</html>
